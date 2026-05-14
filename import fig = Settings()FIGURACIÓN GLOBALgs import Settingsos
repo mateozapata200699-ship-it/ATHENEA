@@ -1,0 +1,56 @@
+
+# =========================
+
+print("\n=========================")
+print(" ATHENEA INITIALIZING ")
+print("=========================\n")
+
+# =========================
+# CONFIG TEST (SEGURO)
+# =========================
+
+print("[CONFIG RAW]")
+print(config.config)
+
+system = config.config.get("system", {})
+
+print("\n[CONFIG TEST SAFE]")
+
+print("Nombre:", system.get("name"))
+print("Versión:", system.get("version"))
+print("Modo:", system.get("mode"))
+
+# =========================
+# MODULE LOADER
+# =========================
+
+def load_modules():
+    print("\n--- ATHENEA CORE ONLINE ---")
+    print("Scanning modules...\n")
+
+    if not os.path.exists('modules'):
+        print("No modules folder found")
+        return
+
+    module_files = [f for f in os.listdir('modules') if f.endswith('.py')]
+
+    for file in module_files:
+        module_name = file[:-3]
+
+        try:
+            module = importlib.import_module(f'modules.{module_name}')
+
+            if hasattr(module, 'run'):
+                module.run()
+
+        except Exception as e:
+            print(f"[ERROR] {module_name}: {e}")
+
+# =========================
+# EXECUTION
+# =========================
+
+load_modules()
+
+print("\n--- ATHENEA SYSTEM READY ---\n")	
+

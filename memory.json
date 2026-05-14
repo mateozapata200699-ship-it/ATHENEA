@@ -1,0 +1,20 @@
+{
+    "history": [
+        "memory",
+        "scan",
+        "memory",
+        "exit",
+        "profile",
+        "exit",
+        "analytics",
+        "help",
+        "exit",
+        "hola",
+        "scan",
+        "exit",
+        "help",
+        "domain google.com",
+        "exit"
+    ],
+    "last_command": "exit"
+}
